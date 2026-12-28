@@ -508,11 +508,11 @@ h1, h2, h3, h4 {
    HERO SECTION (SEAMLESS SPLIT + RIGHT BACKGROUND IMAGE)
    ========================================================================== */
 .hero-asymmetric {
-  padding: 96px 0 104px;
+  padding: 56px 0 60px;
   background-color: var(--white);
   position: relative;
   overflow: hidden;
-  min-height: 658px;
+  min-height: 500px;
   display: flex;
   align-items: center;
 }
@@ -522,13 +522,15 @@ h1, h2, h3, h4 {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 50%;
+  width: 56%;
   background-image:
-    linear-gradient(to right, #FFFFFF 0%, rgba(255, 255, 255, 0.55) 16%, rgba(244, 247, 248, 0.08) 48%, rgba(16, 42, 67, 0.06) 100%),
+    linear-gradient(to right, #FFFFFF 0%, rgba(255, 255, 255, 0.85) 22%, rgba(248, 247, 243, 0.48) 54%, rgba(244, 247, 248, 0.28) 100%),
     url('assets/images/mirai-lab-banner.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: 86% 62%;
   background-repeat: no-repeat;
+  opacity: 0.82;
+  filter: saturate(0.78);
   z-index: 0;
   pointer-events: none;
 }
@@ -537,8 +539,8 @@ h1, h2, h3, h4 {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 580px) 1fr;
-  gap: 56px;
+  grid-template-columns: minmax(0, 640px) 1fr;
+  gap: 48px;
   align-items: center;
   width: 100%;
 }
