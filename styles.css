@@ -631,11 +631,11 @@ h1, h2, h3, h4 {
 .hero-image-strip {
   position: relative;
   width: 100%;
-  height: 84px;
+  aspect-ratio: 16 / 9;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
 }
 
 .hero-image-strip img {
@@ -1935,9 +1935,6 @@ h1, h2, h3, h4 {
 @media (max-width: 640px) {
   .container {
     padding: 0 20px;
-  }
-  .hero-image-strip {
-    height: 64px;
   }
   .hero-ticker {
     height: 46px;
