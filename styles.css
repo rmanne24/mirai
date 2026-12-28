@@ -694,7 +694,7 @@ h1, h2, h3, h4 {
 }
 
 .inner-hero-grid > div {
-  max-width: 760px;
+  max-width: none;
 }
 
 .inner-hero h1 {
@@ -716,7 +716,7 @@ h1, h2, h3, h4 {
   font-size: 1.05rem;
   line-height: 1.72;
   color: #D5DFE8;
-  max-width: 62ch;
+  max-width: 56ch;
 }
 
 .inner-hero--pale p {
