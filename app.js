@@ -3,7 +3,17 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Mobile Navigation Toggle
+  // 1. Sticky Header Compact Scroll State
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 2. Mobile Navigation Toggle
   const mobileToggle = document.getElementById('mobile-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
 
@@ -13,7 +23,6 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Close menu when clicking a link
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         mobileMenu.classList.remove('is-open');
@@ -22,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Subtle Scroll Reveal Animations
+  // 3. Gentle Reveal Animations
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length > 0) {
     const observer = new IntersectionObserver(
@@ -34,14 +43,14 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // 3. Products Page: Category Search Filter
+  // 4. Products Page: Category Search Filter
   const productSearch = document.getElementById('product-search');
   const categoryCards = document.querySelectorAll('[data-category-card]');
   const noResultsMsg = document.getElementById('no-category-results');
@@ -52,8 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let visibleCount = 0;
 
       categoryCards.forEach((card) => {
-        const text = card.textContent.toLowerCase();
-        const match = text.includes(query);
+        const match = card.textContent.toLowerCase().includes(query);
         card.style.display = match ? '' : 'none';
         if (match) visibleCount++;
       });
@@ -64,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Contact Page: Pre-populate Enquiry Form from URL Query (?product=...)
+  // 5. Contact Page: Pre-populate Enquiry Form from URL Query (?product=...)
   const enquiryForm = document.getElementById('enquiry-form');
   const productSelect = document.getElementById('enquiry-product');
   const detailsField = document.getElementById('enquiry-details');
@@ -75,13 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const requestedNote = params.get('note');
 
     if (requestedProduct) {
-      const options = Array.from(productSelect.options);
-      const matched = options.find(
+      const matched = Array.from(productSelect.options).find(
         (opt) => opt.value.toLowerCase() === requestedProduct.toLowerCase()
       );
-      if (matched) {
-        productSelect.value = matched.value;
-      }
+      if (matched) productSelect.value = matched.value;
     }
 
     if (requestedNote && detailsField && !detailsField.value) {
@@ -89,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 5. Contact Page: Form Validation & Submission State
+  // 6. Contact Page: Form Validation & Submission State
   if (enquiryForm) {
     enquiryForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -110,24 +115,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const val = input.value.trim();
         let fieldValid = val.length > 0;
-
         if (fieldValid && type === 'email') {
           fieldValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
         }
 
-        if (!fieldValid) {
-          isValid = false;
-          input.classList.add('is-invalid');
-          if (errEl) errEl.classList.add('is-visible');
-        } else {
-          input.classList.remove('is-invalid');
-          if (errEl) errEl.classList.remove('is-visible');
-        }
+        input.classList.toggle('is-invalid', !fieldValid);
+        if (errEl) errEl.classList.toggle('is-visible', !fieldValid);
+        if (!fieldValid) isValid = false;
       });
 
       if (!isValid) return;
 
-      // Show success state (ready to wire to backend / Formspree / EmailJS)
       const successBanner = document.getElementById('form-success');
       if (successBanner) {
         successBanner.classList.add('is-visible');
