@@ -505,24 +505,30 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   HERO SECTION (ASYMMETRIC SPLIT + GEOMETRIC BACKDROP)
+   HERO SECTION (SEAMLESS SPLIT + RIGHT BACKGROUND IMAGE)
    ========================================================================== */
 .hero-asymmetric {
-  padding: 68px 0 96px;
+  padding: 96px 0 104px;
   background-color: var(--white);
   position: relative;
   overflow: hidden;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
 }
 
 .hero-bg-shape {
   position: absolute;
-  top: -80px;
-  right: -6%;
-  width: 48%;
-  height: 110%;
-  background-color: var(--pale-blue);
-  border-bottom-left-radius: 80px;
-  transform: skewX(-4deg);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 50%;
+  background-image:
+    linear-gradient(to right, #FFFFFF 0%, rgba(255, 255, 255, 0.55) 16%, rgba(244, 247, 248, 0.08) 48%, rgba(16, 42, 67, 0.06) 100%),
+    url('assets/images/mirai-lab-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   z-index: 0;
   pointer-events: none;
 }
@@ -531,9 +537,10 @@ h1, h2, h3, h4 {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 580px) 1fr;
   gap: 56px;
   align-items: center;
+  width: 100%;
 }
 
 .hero-left-col {
@@ -619,58 +626,28 @@ h1, h2, h3, h4 {
   color: var(--white);
 }
 
-/* Hero visual column (thin panoramic lab banner + card) */
-.hero-right-col {
+/* Full-Width Deep Navy Animated Credentials Ticker */
+.hero-ticker-band {
   width: 100%;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.hero-image-strip {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-md);
-}
-
-.hero-image-strip img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-/* Animated Capabilities Ticker (inside left-hand hero column) */
-.hero-ticker {
-  width: 100%;
-  height: 50px;
-  margin-top: 28px;
-  background-color: #F8F7F3;
+  height: 56px;
+  background-color: #102A43;
   border-top: 1px solid rgba(197, 164, 93, 0.55);
   border-bottom: 1px solid rgba(197, 164, 93, 0.55);
   overflow: hidden;
   display: flex;
   align-items: center;
   position: relative;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
 }
 
 .hero-ticker-track {
   display: flex;
   align-items: center;
   width: max-content;
-  animation: hero-ticker-scroll 28s linear infinite;
+  animation: hero-ticker-scroll 34s linear infinite;
   will-change: transform;
 }
 
-.hero-ticker:hover .hero-ticker-track {
+.hero-ticker-band:hover .hero-ticker-track {
   animation-play-state: paused;
 }
 
@@ -683,20 +660,20 @@ h1, h2, h3, h4 {
 .hero-ticker-item {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.84rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
-  color: #102A43;
+  letter-spacing: 0.03em;
+  color: #F8F7F3;
   white-space: nowrap;
-  padding: 0 18px;
+  padding: 0 26px;
 }
 
 .hero-ticker-item svg {
-  width: 15px;
-  height: 15px;
-  stroke: #168C88;
+  width: 16px;
+  height: 16px;
+  stroke: #C5A45D;
   flex-shrink: 0;
 }
 
@@ -719,24 +696,24 @@ h1, h2, h3, h4 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-ticker {
+  .hero-ticker-band {
     height: auto;
-    padding: 12px 10px;
-    -webkit-mask-image: none;
-    mask-image: none;
+    padding: 14px 20px;
+    justify-content: center;
   }
   .hero-ticker-track {
     animation: none;
-    width: 100%;
+    width: auto;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content: center;
   }
   .hero-ticker-group--dup {
     display: none;
   }
   .hero-ticker-group {
     flex-wrap: wrap;
-    row-gap: 8px;
+    justify-content: center;
+    row-gap: 10px;
   }
 }
 
@@ -1899,8 +1876,16 @@ h1, h2, h3, h4 {
   .mobile-toggle {
     display: inline-flex;
   }
+  .hero-asymmetric {
+    padding: 64px 0 72px;
+    min-height: auto;
+  }
   .hero-bg-shape {
-    display: none;
+    display: block;
+    width: 100%;
+    background-image:
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.82) 100%),
+      url('assets/images/mirai-lab-banner.jpg');
   }
   .hero-grid,
   .inner-hero-grid,
@@ -1936,13 +1921,12 @@ h1, h2, h3, h4 {
   .container {
     padding: 0 20px;
   }
-  .hero-ticker {
-    height: 46px;
-    margin-top: 22px;
+  .hero-ticker-band {
+    height: 48px;
   }
   .hero-ticker-item {
-    font-size: 0.75rem;
-    padding: 0 14px;
+    font-size: 0.78rem;
+    padding: 0 18px;
   }
   .section {
     padding: 64px 0;
