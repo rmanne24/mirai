@@ -58,10 +58,14 @@ body {
   font-family: var(--font-sans);
   color: var(--graphite);
   background-color: var(--white);
-  line-height: 1.75;
+  line-height: 1.85;
   letter-spacing: 0.015em;
-  word-spacing: 0.02em;
+  word-spacing: 0.04em;
   overflow-x: hidden;
+}
+
+p {
+  line-height: 1.85;
 }
 
 img {
@@ -553,7 +557,7 @@ h1, h2, h3, h4 {
 .hero-desc {
   font-size: 1.0625rem;
   color: var(--muted);
-  max-width: 52ch;
+  max-width: 64ch;
   margin-bottom: 34px;
 }
 
@@ -713,10 +717,10 @@ h1, h2, h3, h4 {
 }
 
 .inner-hero p {
-  font-size: 1.05rem;
-  line-height: 1.72;
+  font-size: 1.0625rem;
+  line-height: 1.85;
   color: #D5DFE8;
-  max-width: 56ch;
+  max-width: 82ch;
 }
 
 .inner-hero--pale p {
@@ -1348,7 +1352,7 @@ h1, h2, h3, h4 {
 
 .cta-angled p {
   color: #E7F5F5;
-  max-width: 56ch;
+  max-width: 72ch;
   margin: 0 auto 32px;
   font-size: 1.0625rem;
 }
@@ -1432,7 +1436,7 @@ h1, h2, h3, h4 {
 
 .catalogue-empty p {
   color: var(--muted);
-  max-width: 52ch;
+  max-width: 68ch;
   margin: 0 auto 22px;
 }
 
